@@ -1,4 +1,6 @@
 ## Welcome to the ivado-medical-imaging wiki!
 
 * [Contribution Guidelines](https://github.com/neuropoly/ivado-medical-imaging/blob/master/CONTRIBUTING.rst)
-* [Documentation Configuration File](./documentation)
+
+## Documentation 
+* [Configuration File](./configuration-file)
