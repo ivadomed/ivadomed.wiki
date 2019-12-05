@@ -4,8 +4,7 @@ tensorboard --logdir=./log_sc
 ```
 ### TensorBoard - Validation Metrics
 These are the metrics computed for the validation dataset. It contains results for pixel-wise accuracy, Dice score, mIoU (mean intersection over union), pixel-wise precision, recall and specificity.
-![](/images/validation_metrics.png)
-where `config.json` is a configuration file. A description of each parameter is available in the [wiki](https://github.com/neuropoly/ivado-medical-imaging/wiki/configuration-file).
+![](images/validation_metrics.png)
 
 ### TensorBoard - Training set samples
 These are visualizations of the training samples (after data augmentation), their ground truths and predictions from the network.
