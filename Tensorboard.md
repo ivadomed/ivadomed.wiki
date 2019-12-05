@@ -14,4 +14,4 @@ These are visualizations of the validation samples, their ground truths and pred
 ![](https://github.com/neuropoly/ivado-medical-imaging/raw/master/images/validation_vis.png)
 ### TensorBoard - Losses
 This is the visualization of the losses during the training (using 50 epochs in that example).
-![](/images/losses.png)
+![](https://github.com/neuropoly/ivado-medical-imaging/raw/master/images/losses.png)
