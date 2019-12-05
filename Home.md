@@ -4,3 +4,4 @@
 
 ## Documentation 
 * [Configuration File](./configuration-file)
+* [SpineGeneric dataset preprocessing](./SpineGeneric-dataset-preprocessing)
