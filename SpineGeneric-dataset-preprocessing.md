@@ -1,0 +1,1 @@
+The generation of labels is done automatically using the [Spinal Cord Toolbox](https://github.com/neuropoly/spinalcordtoolbox). The processing scripts are located in `prepare_data/`.
