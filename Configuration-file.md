@@ -21,6 +21,7 @@
 - `split_path`: (optional) path to joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
 - `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss the be considered meaningful
 - `early_stopping_patience`: Number of epochs after which the training is stopped if the validation loss improvement not meaningful (less than `early_stopping_epsilon`)
+- `retrain_model`: For transfer learning, used to fine tune the weights of the last layer. Set to `null` if training from scratch, `path/to/pretrained-model` otherwise
 
 #### Network architecture
 - `film_layers`: indicates on which layer(s) of the U-net you want to apply a FiLM modulation: list of 8 elements (because Unet has 8 layers),$
