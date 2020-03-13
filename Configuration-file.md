@@ -22,11 +22,12 @@
 - `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss the be considered meaningful
 - `early_stopping_patience`: Number of epochs after which the training is stopped if the validation loss improvement not meaningful (less than `early_stopping_epsilon`)
 - `retrain_model`: For transfer learning, used to fine tune the weights of the last layer. Set to `null` if training from scratch, `path/to/pretrained-model` otherwise
+- `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
 
 #### Network architecture
 - `film_layers`: indicates on which layer(s) of the U-net you want to apply a FiLM modulation: list of 8 elements (because Unet has 8 layers),$
 - `depth`: number of down-sampling operations.
-- `multichannel`: List of image modalities, one per channel.`[]` if mono-channel network.
+- `multichannel`: Indicated if more than a modality is used by the model (choice `false` or `true`). Note: Transformation `StackTensors` needs to be used in training and testing to use this option.
 - `out_channel`: number of segmentation class.
 - `missing_modality`: to use HeMIS-U-Net (choice: `false` or `true`).
 - `metadata`: choice between `"without"`, `"mri_params"`, and `"contrast"`.
@@ -35,6 +36,10 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
     - Please use '"without"' when comparing `Unet` vs. `MixedUp-Unet` ; otherwise compare `Unet` vs. `FiLMed-Unet`.
 - `mixup_bool`: indicates if mixup is applied to the training data (choice: `false` or `true`). Note: Please use `false` when comparing `Unet` vs. `FiLMed-Unet`.
 - `mixup_alpha`: alpha parameter of the Beta distribution (float).
+- `unet_3D`: indicates if 3D unet is used as model (choice: `false` or `true`). Note: This option is not compatible with FiLM (`film_layers`), but is compatible with `mixup_bool`,`attention_unet` and `multichannel`.
+- `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height). Note: this option is only used when `unet_3D` is used (`true`).
+- `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
+- `attention_unet`: indicates if attention gates are used in the Unet's decoder. Note: This option is only used if `unet_3D` is used (`true`).
 
 
 #### Loader preprocessing
@@ -51,7 +56,7 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
     - `ToTensor` (parameters: `labeled`)
     - `CenterCrop2D` (parameters: `size`, `labeled`)
     - `ROICrop2D` (parameters: `size`, `labeled`)
-    - Normalize` (parameters: `mean`, `std`)
+    - `Normalize` (parameters: `mean`, `std`)
     - `NormalizeInstance` (parameters: `sample`)
     - `RandomRotation` (parameters: `degrees`, `resample`, `expand`, `center`, `labeled`)
     - `RandomAffine` (parameters: `degrees`, `translate`, `scale`, `shear`, `resample`, `fillcolor`, `labeled`)
@@ -60,5 +65,10 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
     - `Resample` (parameters: `wspace`, `hspace`, `interpolation`, `labeled`)
     - `AdditionGaussianNoise` (parameters: `mean`, `std`)
     - `DilateGT` (parameters: `dilation_factor`) float, controls the number of iterations of ground-truth dilation depending on the size of each individual lesion, data augmentation of the training set. Use `0` to disable.
+    - `StackTensors` (parameters: None): Needed to use multichannel.
+    - `ToTensor3D` (parameters: `labeled`)
+    - `NormalizeInstance3D` (parameters: `sample`)
+    - `RandomAffine3D` (parameters: `degrees`, `translate`, `scale`, `shear`, `resample`, `fillcolor`, `labeled`)
+    - `CenterCrop3D` (parameters: `size`, `labeled`)
     - For more information on these transformations and their parameters see documentation [here](https://github.com/perone/medicaltorch/blob/master/medicaltorch/transforms.py).
 - `data_augmentation_validation`: this parameter is a dictionnary containing the validation/test transformations. The choices are the same as `data_augmentation_training`.
