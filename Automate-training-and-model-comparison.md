@@ -6,6 +6,6 @@ Then, the script is called, with the config file as an input :
 
 `python dev/automate_training.py -c path/to/config.json -n number_of_iterations --run-test
 
-It saves the results in `detailled_results.csv`, which can then be used to compute statistics using `compare_models.py` in the following fashion : 
+It saves the results in `detailled_results.csv`, which can then be used to compute statistics (average, standard deviation for each model and p-values for each pair of models) using `compare_models.py` : 
 
 `python dev/compare_models.py -df path/to/results.csv -n number_of_iterations --test-set`
