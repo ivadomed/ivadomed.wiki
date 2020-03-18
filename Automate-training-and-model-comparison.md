@@ -4,7 +4,7 @@ The `automate_training.py` script enables training and evaluation of models in p
 
 Then, the script is called, with the config file as an input :
 
-`python dev/automate_training.py -c path/to/config.json -n number_of_iterations --all-combin`
+`python dev/automate_training.py -c path/to/config.json -n number_of_iterations --run-test
 
 It saves the results in `detailled_results.csv`, which can then be used to compute statistics using `compare_models.py` in the following fashion : 
 
