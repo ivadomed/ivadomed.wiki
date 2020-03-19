@@ -10,4 +10,4 @@ This runs `n` iterations of training and validation. To also evaluate the model 
 
 `python dev/compare_models.py -df results.csv -n number_of_iterations --test-set`
 
-The p-value is the result of a two-sided student T-test computed for each pair of models.
+The p-value is the result of a two-sided Student T-test computed for each pair of models.
