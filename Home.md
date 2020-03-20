@@ -5,6 +5,7 @@
 ## Documentation 
 * [Configuration File](./configuration-file)
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
+* [Pre-trained models](pretrained-models)
 * [SpineGeneric dataset preprocessing](./SpineGeneric-dataset-preprocessing)
 * [Tensorboard](./Tensorboard)
 * [References](./References)
