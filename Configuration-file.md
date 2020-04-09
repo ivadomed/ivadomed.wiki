@@ -2,7 +2,7 @@
 
 - `command`: run the specified command (choice: ``"train"``, ``"test"``).
 - `gpu`: ID of the GPU to use.
-- `target_suffix`: suffix of the derivative file containing the ground-truth of interest (e.g. `"_seg-manual"`, `"_lesion-manual"`).
+- `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]).
 - `roi_suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop2D` as transform. Please use `null` if you do not want to use a ROI to crop (ie use `CenterCrop2D`).
 - `bids_path`: relative path of the BIDS folder.
 - `random_seed`: seed used by the random number generator to split the dataset between training/validation/testing.
