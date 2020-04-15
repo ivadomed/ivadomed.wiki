@@ -21,7 +21,8 @@
 - `split_path`: (optional) path to joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
 - `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss the be considered meaningful
 - `early_stopping_patience`: Number of epochs after which the training is stopped if the validation loss improvement not meaningful (less than `early_stopping_epsilon`)
-- `retrain_model`: For transfer learning, used to fine tune the weights of the last layer. Set to `null` if training from scratch, `path/to/pretrained-model` otherwise
+- `retrain_model`: For transfer learning, used to fine tune the weights of a fraction of the model (see `retrain_fraction`). Set to `null` if training from scratch, `path/to/pretrained-model` otherwise.
+- `retrain_fraction`: For transfer learning, this parameter (float between 0 and 1) controls the fraction of the pre-trained model (see `retrain_model`) that will be fine-tuned. For instance, if set to 0.5, then the second half of the model will be fine-tuned, while the first layers will be frozen.
 - `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
 
 #### Network architecture
