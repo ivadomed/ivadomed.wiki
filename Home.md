@@ -6,6 +6,7 @@
 * [Configuration File](./configuration-file)
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
 * [Pre-trained models](pretrained-models)
+* [Pypi package](Pypi-package)
 * [SpineGeneric dataset preprocessing](./SpineGeneric-dataset-preprocessing)
 * [Tensorboard](./Tensorboard)
 * [References](./References)
