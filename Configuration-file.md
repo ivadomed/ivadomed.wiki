@@ -1,7 +1,9 @@
+Examples of configuration files: [here](https://github.com/neuropoly/ivado-medical-imaging/tree/master/ivadomed/config)
+
 * [General parameters](#general-parameters)
-* [Loader parameters](loader-parameters)
-* [Split dataset](split-dataset)
-* [Training parameters](training-parameters)
+* [Loader parameters](#loader-parameters)
+* [Split dataset](#split-dataset)
+* [Training parameters](#training-parameters)
 
 ## General parameters
 #### command
@@ -36,7 +38,7 @@ Dict. of parameters about the region of interest
 
 ## Split dataset
 #### fname_split
-Filename where a dataset split has been saved. For reproducibility purposes.
+Filename of a joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
 #### random_seed
 Seed used by the random number generator to split the dataset between training/validation/testing.
 #### center_test
@@ -51,24 +53,34 @@ Number between `0` and `1` representing the fraction of the dataset used as test
 ## Training parameters
 #### batch_size
 Integer.
-#### Loss
+#### loss
 - `name`: Name of the loss function: Choice among the classes that are available [here](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/losses.py).
-- Other parameters that could be needed in the Loss function definition (see attributes of the Loss function of interest). e.g. `"gamma": 0.5` for `FocalLoss`.
+- Other parameters that could be needed in the Loss function definition: see attributes of the Loss function of interest (e.g. `"gamma": 0.5` for `FocalLoss`).
+#### training_time
+- `num_epochs`: int.
+- `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss to be considered meaningful
+- `early_stopping_patience`: Number of epochs after which the training is stopped if the validation loss improvement not meaningful (i.e. less than `early_stopping_epsilon`)
+#### scheduler
+- `initial_lr`: Float. Initial learning rate.
+- `scheduler_lr`:
+1. `name`: Choice between: `"CosineAnnealingLR"`, `"CosineAnnealingWarmRestarts"` and `"CyclicLR"`. Please find documentation [here](https://pytorch.org/docs/stable/optim.html).
+2. Other parameters that are needed for the scheduler of interest (e.g. `"base_lr": 1e-5, "max_lr": 1e-2` for `"CosineAnnealingLR"`).
+#### balance_samples
+Bool. If `true`, then positive and negative GT samples are balanced in both training and validation datasets.
+#### mixup_alpha
+Float. Alpha parameter of the Beta distribution, see [original paper](https://arxiv.org/pdf/1710.09412.pdf).
+#### transfer_learning
+- `retrain_model`: Filename of the pretrained model (`path/to/pretrained-model`). If `null`, then no transfer learning is performed and the network is trained from scratch.
+- `retrain_fraction`: Float between 0. and 1. Controls the fraction of the pre-trained model that will be fine-tuned. For instance, if set to 0.5, then the second half of the model will be fine-tuned, while the first layers will be frozen.
 
 # Charley TODO
 
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
-- `num_epochs`: int.
-- `initial_lr`: initial learning rate.
-- `schedule_lr`: method of learning rate scheduling. Choice between: `"CosineAnnealingLR"`, `"CosineAnnealingWarmRestarts"` and `"CyclicLR"`. Please find documentation [here](https://pytorch.org/docs/stable/optim.html).
+
 
 - `debugging`: allows extended verbosity and intermediate outputs (choice: `false` or `true`).
-- `split_path`: (optional) path to joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
-- `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss the be considered meaningful
-- `early_stopping_patience`: Number of epochs after which the training is stopped if the validation loss improvement not meaningful (less than `early_stopping_epsilon`)
-- `retrain_model`: For transfer learning, used to fine tune the weights of a fraction of the model (see `retrain_fraction`). Set to `null` if training from scratch, `path/to/pretrained-model` otherwise.
-- `retrain_fraction`: For transfer learning, this parameter (float between 0 and 1) controls the fraction of the pre-trained model (see `retrain_model`) that will be fine-tuned. For instance, if set to 0.5, then the second half of the model will be fine-tuned, while the first layers will be frozen.
+
 - `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
 
 #### Network architecture
@@ -81,8 +93,8 @@ Integer.
 If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufacturer] are input to the FiLM generator. If `"contrast"`, then image contrasts (according to `config/contrast_dct.json`) are input to the FiLM generator. Notes:
     - If `"mri_params"`, then only images with TR, TE, FlipAngle, and Manufaturer available info are included.
     - Please use '"without"' when comparing `Unet` vs. `MixedUp-Unet` ; otherwise compare `Unet` vs. `FiLMed-Unet`.
-- `mixup_bool`: indicates if mixup is applied to the training data (choice: `false` or `true`). Note: Please use `false` when comparing `Unet` vs. `FiLMed-Unet`.
-- `mixup_alpha`: alpha parameter of the Beta distribution (float).
+
+
 - `unet_3D`: indicates if 3D unet is used as model (choice: `false` or `true`). Note: This option is not compatible with FiLM (`film_layers`), but is compatible with `mixup_bool`,`attention_unet` and `multichannel`.
 - `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height). Note: this option is only used when `unet_3D` is used (`true`).
 - `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
@@ -90,7 +102,7 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
 
 
 #### Loader preprocessing
-- `balance_samples`: choice between `true` and `false`. If `true`, then positive and negative GT samples are balanced in both training and validation datasets.
+
 - `data_augmentation_training`: this parameter is a dictionnary containing the training transformations. The transformation are
     - `ToTensor` (parameters: `labeled`)
     - `CenterCrop2D` (parameters: `size`, `labeled`)
