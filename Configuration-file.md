@@ -37,16 +37,20 @@ Number between `0` and `1` representing the fraction of the dataset used as trai
 #### test_fraction
 Number between `0` and `1` representing the fraction of the dataset used as test set. This parameter is only used if the `method` is `"per_patient"`.
 
+## Training parameters
+#### batch_size
+Integer.
+#### Loss
+- `name`: Name of the loss function: Choice among the classes that are available [here](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/losses.py).
+- Other parameters that could be needed in the Loss function definition (see attributes of the Loss function of interest). e.g. `"gamma": 0.5` for `FocalLoss`.
 
 # Charley TODO
 
-- `batch_size`: int.
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
 - `num_epochs`: int.
 - `initial_lr`: initial learning rate.
 - `schedule_lr`: method of learning rate scheduling. Choice between: `"CosineAnnealingLR"`, `"CosineAnnealingWarmRestarts"` and `"CyclicLR"`. Please find documentation [here](https://pytorch.org/docs/stable/optim.html).
-- `loss`: dictionary with a key `"name"` for the choice between `"dice"`, `"focal"`, `"focal_dice"`, `"gdl"` and `"cross_entropy"` and a (optional) key `"params"` (e.g.`{"name": "focal", "params": {"gamma": 0.5}}`.
 
 - `debugging`: allows extended verbosity and intermediate outputs (choice: `false` or `true`).
 - `split_path`: (optional) path to joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
