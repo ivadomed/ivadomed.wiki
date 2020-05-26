@@ -1,14 +1,24 @@
-#### Basic parameters and hyperparameters
-
-- `command`: run the specified command (choice: ``"train"``, ``"test"``).
+- `command`: run the specified command. Choices: ``"train"``, ``"test"``, ``"eval"``, to train, test and evaluate a model respectively.
 - `gpu`: ID of the GPU to use.
-- `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]).
-- `roi_suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop2D` as transform. Please use `null` if you do not want to use a ROI to crop (ie use `CenterCrop2D`).
 - `bids_path`: relative path of the BIDS folder.
+- `log_directory`: folder name where output files (e.g. trained model, predictions, results) are saved.
+- `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
+
+### Loader parameters
+#### Contrasts
+- `train_validation`: list of image modalities loaded for the training and validation. If `multichannel`, then this list represent the different channels of the input tensors. Otherwise, the modalities are mixed and the model has only one input channel.
+- `test`: list of image modalities loaded in the testing dataset. Same comment than for `train_validation` regarding `multichannel`.
+- `contrast_balance`: Dict. Used to under-represent some modalities in the dataset: e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set. Please set `multichannel` to `false` if you are using this parameter.
+- `multichannel`: Bool. See details in both `train_validation` and `test` for the modalities that are input.
+- `slice_axis`: choice between `"sagittal"`, `"coronal"`, and `"axial"`. This parameter decides the slice orientation on which the model will train.
+- `slice_filter`: Dict.
+    1. `filter_empty_input`: Bool. Filter empty images if `true`.
+    2. `filter_empty_mask`: Bool. Filter empty GT mask slices if `true`.
+- `roi`: Dict. of parameters about the region of interest
+    1. `suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop` as transform. Please use `null` if you do not want to use a ROI to crop.
+    2. `slice_filter_roi`: int. It filters ROI mask slices with less than this threshold of non zero voxels. Active when using `"ROICrop"` and inputing ROI file.
+
 - `random_seed`: seed used by the random number generator to split the dataset between training/validation/testing.
-- `contrast_train_validation`: list of image modalities loaded for the training and validation. If multichannel network approach, please use this list for the `multichannel` parameter.
-- `contrast_balance`: used to under-represent some modalities in the dataset (e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set).
-- `contrast_test`: list of image modalities loaded in the testing dataset. If multichannel network approach, please use this list for the `multichannel` parameter.
 - `batch_size`: int.
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
@@ -16,7 +26,7 @@
 - `initial_lr`: initial learning rate.
 - `schedule_lr`: method of learning rate scheduling. Choice between: `"CosineAnnealingLR"`, `"CosineAnnealingWarmRestarts"` and `"CyclicLR"`. Please find documentation [here](https://pytorch.org/docs/stable/optim.html).
 - `loss`: dictionary with a key `"name"` for the choice between `"dice"`, `"focal"`, `"focal_dice"`, `"gdl"` and `"cross_entropy"` and a (optional) key `"params"` (e.g.`{"name": "focal", "params": {"gamma": 0.5}}`.
-- `log_directory`: folder name where log files are saved.
+
 - `debugging`: allows extended verbosity and intermediate outputs (choice: `false` or `true`).
 - `split_path`: (optional) path to joblib file containing the list of training / validation / test subjects, used to ensure reproducible experiments
 - `early_stopping_epsilon`: Threshold (percentage) for an improvement in the validation loss the be considered meaningful
@@ -44,12 +54,7 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
 
 
 #### Loader preprocessing
-- `slice_axis`: choice between `"sagittal"`, `"coronal"`, and `"axial"`. This parameter decides the slice orientation on which the model will train.
 - `balance_samples`: choice between `true` and `false`. If `true`, then positive and negative GT samples are balanced in both training and validation datasets.
-- `slice_filter`:
-    1. `filter_empty_input`: choice between `true` or `false`, filter empty images if `true`
-    2. `filter_empty_mask`: choice between `true` and `false`, filter empty GT mask slices if `true`
-- `slice_filter_roi`: int, it filters ROI mask slices with less than this threshold of non zero voxels. Active when using `"ROICrop2D"` and inputing ROI file.
 - `split_method`: choice between `"per_patient"` or `"per_center"`.
 - `train_fraction`: number between `0` and `1` representing the fraction of the dataset used as training set.
 - `test_fraction`: number between `0` and `1` representing the fraction of the dataset used as test set. This parameter is only used if the `split_method` is `"per_patient"`.
