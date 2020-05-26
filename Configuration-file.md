@@ -1,4 +1,4 @@
-* [General parameters](general-parameters)
+* [General parameters](.general-parameters)
 * [Loader parameters](loader-parameters)
 * [Split dataset](split-dataset)
 * [Training parameters](training-parameters)
