@@ -9,7 +9,7 @@ Examples of configuration files: [here](https://github.com/neuropoly/ivado-medic
 #### command
 Run the specified command. Choices: ``"train"``, ``"test"``, ``"eval"``, to train, test and evaluate a model respectively.
 #### gpu
-Int. ID of the GPU to use.
+Integer. ID of the GPU to use.
 #### bids_path
 String. Relative path of the BIDS folder.
 #### log_directory
