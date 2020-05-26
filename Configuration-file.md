@@ -4,7 +4,7 @@
 - `log_directory`: folder name where output files (e.g. trained model, predictions, results) are saved.
 - `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
 
-### Loader parameters
+## Loader parameters
 #### contrasts
 - `train_validation`: list of image modalities loaded for the training and validation. If `multichannel`, then this list represent the different channels of the input tensors. Otherwise, the modalities are mixed and the model has only one input channel.
 - `test`: list of image modalities loaded in the testing dataset. Same comment than for `train_validation` regarding `multichannel`.
@@ -23,7 +23,23 @@ Dict. of parameters about the region of interest
 - `suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop` as transform. Please use `null` if you do not want to use a ROI to crop.
 - `slice_filter_roi`: int. It filters ROI mask slices with less than this threshold of non zero voxels. Active when using `"ROICrop"` and inputing ROI file.
 
-- `random_seed`: seed used by the random number generator to split the dataset between training/validation/testing.
+## Split dataset
+#### fname_split
+Filename where a dataset split has been saved. For reproducibility purposes.
+#### random_seed
+Seed used by the random number generator to split the dataset between training/validation/testing.
+#### center_test
+List. List of centers to only include in the testing dataset.
+#### method
+Choice between `"per_patient"` (i.e. shuffle all subjects then splits) or `"per_center"` (split subject according to their acquisition centers).
+#### train_fraction
+Number between `0` and `1` representing the fraction of the dataset used as training set.
+#### test_fraction
+Number between `0` and `1` representing the fraction of the dataset used as test set. This parameter is only used if the `method` is `"per_patient"`.
+
+
+# Charley TODO
+
 - `batch_size`: int.
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
@@ -60,9 +76,6 @@ If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufac
 
 #### Loader preprocessing
 - `balance_samples`: choice between `true` and `false`. If `true`, then positive and negative GT samples are balanced in both training and validation datasets.
-- `split_method`: choice between `"per_patient"` or `"per_center"`.
-- `train_fraction`: number between `0` and `1` representing the fraction of the dataset used as training set.
-- `test_fraction`: number between `0` and `1` representing the fraction of the dataset used as test set. This parameter is only used if the `split_method` is `"per_patient"`.
 - `data_augmentation_training`: this parameter is a dictionnary containing the training transformations. The transformation are
     - `ToTensor` (parameters: `labeled`)
     - `CenterCrop2D` (parameters: `size`, `labeled`)
