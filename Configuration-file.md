@@ -5,18 +5,23 @@
 - `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
 
 ### Loader parameters
-#### Contrasts
+#### contrasts
 - `train_validation`: list of image modalities loaded for the training and validation. If `multichannel`, then this list represent the different channels of the input tensors. Otherwise, the modalities are mixed and the model has only one input channel.
 - `test`: list of image modalities loaded in the testing dataset. Same comment than for `train_validation` regarding `multichannel`.
 - `contrast_balance`: Dict. Used to under-represent some modalities in the dataset: e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set. Please set `multichannel` to `false` if you are using this parameter.
-- `multichannel`: Bool. See details in both `train_validation` and `test` for the modalities that are input.
-- `slice_axis`: choice between `"sagittal"`, `"coronal"`, and `"axial"`. This parameter decides the slice orientation on which the model will train.
-- `slice_filter`: Dict.
-    1. `filter_empty_input`: Bool. Filter empty images if `true`.
-    2. `filter_empty_mask`: Bool. Filter empty GT mask slices if `true`.
-- `roi`: Dict. of parameters about the region of interest
-    1. `suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop` as transform. Please use `null` if you do not want to use a ROI to crop.
-    2. `slice_filter_roi`: int. It filters ROI mask slices with less than this threshold of non zero voxels. Active when using `"ROICrop"` and inputing ROI file.
+#### multichannel
+Bool. See details in both `train_validation` and `test` for the modalities that are input.
+#### slice_axis
+Choice between `"sagittal"`, `"coronal"`, and `"axial"`.
+This parameter decides the slice orientation on which the model will train.
+#### slice_filter
+Dict:
+- `filter_empty_input`: Bool. Filter empty images if `true`.
+- `filter_empty_mask`: Bool. Filter empty GT mask slices if `true`.
+#### roi
+Dict. of parameters about the region of interest
+- `suffix`: suffix of the derivative file containing the ROI used to crop (e.g. `"_seg-manual"`) with `ROICrop` as transform. Please use `null` if you do not want to use a ROI to crop.
+- `slice_filter_roi`: int. It filters ROI mask slices with less than this threshold of non zero voxels. Active when using `"ROICrop"` and inputing ROI file.
 
 - `random_seed`: seed used by the random number generator to split the dataset between training/validation/testing.
 - `batch_size`: int.
