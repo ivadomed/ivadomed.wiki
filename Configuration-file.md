@@ -1,8 +1,13 @@
-- `command`: run the specified command. Choices: ``"train"``, ``"test"``, ``"eval"``, to train, test and evaluate a model respectively.
-- `gpu`: ID of the GPU to use.
-- `bids_path`: relative path of the BIDS folder.
-- `log_directory`: folder name where output files (e.g. trained model, predictions, results) are saved.
-- `target_suffix`: suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
+#### command
+Run the specified command. Choices: ``"train"``, ``"test"``, ``"eval"``, to train, test and evaluate a model respectively.
+#### gpu
+Int. ID of the GPU to use.
+#### bids_path
+String. Relative path of the BIDS folder.
+#### log_directory
+Folder name where output files (e.g. trained model, predictions, results) are saved.
+#### target_suffix
+Suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
 
 ## Loader parameters
 #### contrasts
