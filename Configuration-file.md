@@ -16,6 +16,8 @@ String. Relative path of the BIDS folder.
 Folder name where output files (e.g. trained model, predictions, results) are saved.
 #### target_suffix
 Suffix list of the derivative file containing the ground-truth of interest (e.g. [`"_seg-manual"`, `"_lesion-manual"`]). If the list has a length greater than 1, then a multi-class model will be trained.
+#### debugging
+Bool. Allows extended verbosity and intermediate outputs.
 
 ## Loader parameters
 #### contrasts
@@ -77,12 +79,7 @@ Float. Alpha parameter of the Beta distribution, see [original paper](https://ar
 
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
-
-
-- `debugging`: allows extended verbosity and intermediate outputs (choice: `false` or `true`).
-
 - `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
-
 #### Network architecture
 - `film_layers`: indicates on which layer(s) of the U-net you want to apply a FiLM modulation: list of 8 elements (because Unet has 8 layers),$
 - `depth`: number of down-sampling operations.
