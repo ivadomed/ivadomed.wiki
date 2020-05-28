@@ -23,7 +23,7 @@ Bool. Allows extended verbosity and intermediate outputs.
 #### contrasts
 - `train_validation`: list of image modalities loaded for the training and validation. If `multichannel`, then this list represent the different channels of the input tensors. Otherwise, the modalities are mixed and the model has only one input channel.
 - `test`: list of image modalities loaded in the testing dataset. Same comment than for `train_validation` regarding `multichannel`.
-- `contrast_balance`: Dict. Used to under-represent some modalities in the dataset: e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set. Please set `multichannel` to `false` if you are using this parameter.
+- `balance`: Dict. Used to under-represent some modalities in the dataset: e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set. Please set `multichannel` to `false` if you are using this parameter.
 #### multichannel
 Bool. See details in both `train_validation` and `test` for the modalities that are input.
 #### slice_axis
