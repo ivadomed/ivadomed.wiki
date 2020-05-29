@@ -10,3 +10,5 @@ pip install sphinx_rtd_theme
 cd docs
 make html
 ```
+
+- Documentation for using MarkDown with Sphinx: https://github.com/readthedocs/recommonmark
