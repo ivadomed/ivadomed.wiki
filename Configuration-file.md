@@ -106,25 +106,22 @@ Uncertainty computation is performed if `n_it>0` and at least `epistemic` or `al
 - `aleatoric`: Bool.
 - `n_it`: int, number of Monte Carlo iterations.
 
-## Transformation
-
-- `data_augmentation_training`: this parameter is a dictionnary containing the training transformations. The transformation are
-    - `ToTensor` (parameters: `labeled`)
-    - `CenterCrop2D` (parameters: `size`, `labeled`)
-    - `ROICrop2D` (parameters: `size`, `labeled`)
-    - `Normalize` (parameters: `mean`, `std`)
-    - `NormalizeInstance` (parameters: `sample`)
-    - `RandomRotation` (parameters: `degrees`, `resample`, `expand`, `center`, `labeled`)
-    - `RandomAffine` (parameters: `degrees`, `translate`, `scale`, `shear`, `resample`, `fillcolor`, `labeled`)
-    - `RandomTensorChannelShift` (parameters: `shift_range`)
-    - `ElasticTransform` (parameters: `alpha_range`, `sigma_range`, `p`, `labeled`)
-    - `Resample` (parameters: `wspace`, `hspace`, `interpolation`, `labeled`)
-    - `AdditionGaussianNoise` (parameters: `mean`, `std`)
-    - `DilateGT` (parameters: `dilation_factor`) float, controls the number of iterations of ground-truth dilation depending on the size of each individual lesion, data augmentation of the training set. Use `0` to disable.
-    - `StackTensors` (parameters: None): Needed to use multichannel.
-    - `ToTensor3D` (parameters: `labeled`)
-    - `NormalizeInstance3D` (parameters: `sample`)
-    - `RandomAffine3D` (parameters: `degrees`, `translate`, `scale`, `shear`, `resample`, `fillcolor`, `labeled`)
-    - `CenterCrop3D` (parameters: `size`, `labeled`)
-    - For more information on these transformations and their parameters see documentation [here](https://github.com/perone/medicaltorch/blob/master/medicaltorch/transforms.py).
-- `data_augmentation_validation`: this parameter is a dictionnary containing the validation/test transformations. The choices are the same as `data_augmentation_training`.
+## Transformations
+Indicate the transformation in the same order you would like them to be applied to your samples. For each transformation, please indicate the parameters as well as the following two optional entries:
+- `applied_to`: list betweem `"im", "gt", "roi"`. If not specified, then the transformation is applied to all loaded samples. Otherwise, only applied to the specified types: eg `["gt"]` implies that this transformation is only applied to the ground-truth data.
+- `dataset_type`: list between `"training", "validation", "testing"`. If not specified, then the transformation is applied to the three sub-datasets. Otherwise, only applied to the specified subdatasets: eg `["testing"]` implies that this transformation is only applied to the testing sub-dataset.
+### Available transformations:
+- `NumpyToTensor`
+- `CenterCrop2D` (parameters: `size`)
+- `ROICrop2D` (parameters: `size`)
+- `NormalizeInstance`
+- `RandomRotation` (parameters: `degrees`)
+- `RandomAffine` (parameters: `translate`)
+- `RandomShiftIntensity` (parameters: `shift_range`)
+- `ElasticTransform` (parameters: `alpha_range`, `sigma_range`, `p`)
+- `Resample` (parameters: `wspace`, `hspace`, `dspace`)
+- `AdditionGaussianNoise` (parameters: `mean`, `std`)
+- `DilateGT` (parameters: `dilation_factor`) float, controls the number of iterations of ground-truth dilation depending on the size of each individual lesion, data augmentation of the training set. Use `0` to disable.
+- `HistogramClipping` (parameters: `min_percentile`, `max_percentile`)
+- `Clage` (parameters: `clip_limit`, `kernel_size`)
+- ` RandomReverse`
