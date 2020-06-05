@@ -4,6 +4,9 @@ Examples of configuration files: [here](https://github.com/neuropoly/ivado-medic
 * [Loader parameters](#loader-parameters)
 * [Split dataset](#split-dataset)
 * [Training parameters](#training-parameters)
+* [Architecture](#architecture)
+* [Testing parameters](#testing-parameters)
+* [Transformations](#transformations)
 
 ## General parameters
 #### command
