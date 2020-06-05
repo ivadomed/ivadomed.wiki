@@ -91,13 +91,13 @@ Note:
 ### Tailored model (optional)
 Here are defined the tailored model and the parameters that are specific to it (ie not defined in the default model). See examples:
 - [FiLMedUnet](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config.json#L64)
--- `metadata`: choice between `"without"`, `"mri_params"`, and `"contrast"`. If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufacturer] are input to the FiLM generator. If `"contrast"`, then image contrasts (according to `config/contrast_dct.json`) are input to the FiLM generator.
+    - `metadata`: choice between `"without"`, `"mri_params"`, and `"contrast"`. If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufacturer] are input to the FiLM generator. If `"contrast"`, then image contrasts (according to `config/contrast_dct.json`) are input to the FiLM generator.
 - [HeMISUnet](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config_spineGeHemis.json#L64)
--- `missing_modality`: Bool.
+    - `missing_modality`: Bool.
 - [UNet3D](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config_tumorSeg.json#L65)
--- `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height).
--- `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
--- `attention_unet`: indicates if attention gates are used in the Unet's decoder.
+    - `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height).
+    - `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
+    - `attention_unet`: indicates if attention gates are used in the Unet's decoder.
 ## Testing parameters
 - `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
 #### uncertainty
