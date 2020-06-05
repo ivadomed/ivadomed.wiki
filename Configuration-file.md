@@ -25,7 +25,7 @@ Suffix list of the derivative file containing the ground-truth of interest (e.g.
 - `test`: list of image modalities loaded in the testing dataset. Same comment than for `train_validation` regarding `multichannel`.
 - `balance`: Dict. Used to under-represent some modalities in the dataset: e.g. `{"T1w": 0.1}` will include only 10% of the available `T1w` images into the training/validation/test set. Please set `multichannel` to `false` if you are using this parameter.
 #### multichannel
-Bool. See details in both `train_validation` and `test` for the modalities that are input.
+Bool. Indicated if more than a modality is used by the model. See details in both `train_validation` and `test` for the modalities that are input.
 #### slice_axis
 Choice between `"sagittal"`, `"coronal"`, and `"axial"`.
 This parameter decides the slice orientation on which the model will train.
@@ -81,37 +81,29 @@ Define the default model (`Unet`) and mandatory parameters that are common to al
 - `name`: `Unet` (default)
 - `dropout_rate`: float (e.g. 0.4).
 - `batch_norm_momentum`: float (e.g. 0.1).
-- `depth`: int, depth of the architecture
+- `depth`: int, number of down-sampling operations.
 Note:
 - `in_channel` is automatically defined with `multichannel` and `contrast/training_validation`.
 - `out_channel` is automatically defined with `target_suffix`.
 ### Tailored model (optional)
 Here are defined the tailored model and the parameters that are specific to it (ie not defined in the default model). See examples:
 - [FiLMedUnet](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config.json#L64)
+-- `metadata`: choice between `"without"`, `"mri_params"`, and `"contrast"`. If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufacturer] are input to the FiLM generator. If `"contrast"`, then image contrasts (according to `config/contrast_dct.json`) are input to the FiLM generator.
 - [HeMISUnet](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config_spineGeHemis.json#L64)
+-- `missing_modality`: Bool.
 - [UNet3D](https://github.com/neuropoly/ivado-medical-imaging/blob/master/ivadomed/config/config_tumorSeg.json#L65)
-
-
+-- `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height).
+-- `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
+-- `attention_unet`: indicates if attention gates are used in the Unet's decoder.
+## Testing parameters
 - `binarize_prediction`: Indicates if predictions from the model are soft (prediction from 0 to 1) or binarized (either 1 or 0 according to the threshold 0.5).
-#### Network architecture
-- `film_layers`: indicates on which layer(s) of the U-net you want to apply a FiLM modulation: list of 8 elements (because Unet has 8 layers),$
-- `depth`: number of down-sampling operations.
-- `multichannel`: Indicated if more than a modality is used by the model (choice `false` or `true`). Note: Transformation `StackTensors` needs to be used in training and testing to use this option.
-- `out_channel`: number of segmentation class.
-- `missing_modality`: to use HeMIS-U-Net (choice: `false` or `true`).
-- `metadata`: choice between `"without"`, `"mri_params"`, and `"contrast"`.
-If `"mri_params"`, then vectors of [FlipAngle, EchoTime, RepetitionTime, Manufacturer] are input to the FiLM generator. If `"contrast"`, then image contrasts (according to `config/contrast_dct.json`) are input to the FiLM generator. Notes:
-    - If `"mri_params"`, then only images with TR, TE, FlipAngle, and Manufaturer available info are included.
-    - Please use '"without"' when comparing `Unet` vs. `MixedUp-Unet` ; otherwise compare `Unet` vs. `FiLMed-Unet`.
+#### uncertainty
+Uncertainty computation is performed if `n_it>0` and at least `epistemic` or `aleatoric` is `True`.
+- `epistemic`: Bool.
+- `aleatoric`: Bool.
+- `n_it`: int, number of Monte Carlo iterations.
 
-
-- `unet_3D`: indicates if 3D unet is used as model (choice: `false` or `true`). Note: This option is not compatible with FiLM (`film_layers`), but is compatible with `mixup_bool`,`attention_unet` and `multichannel`.
-- `length_3D`: tuple indicating the size of the subvolumes or volume used for unet 3D model (depth, width, height). Note: this option is only used when `unet_3D` is used (`true`).
-- `padding_3D`: size of the overlapping per subvolume and dimensions (e.i `padding:0`). Note: In order to be used, each dimension of an input image needs to be a multiple of length plus 2 * padding and a multiple of 16. To change input image size use the following transformation `CenterCrop3D`. 
-- `attention_unet`: indicates if attention gates are used in the Unet's decoder. Note: This option is only used if `unet_3D` is used (`true`).
-
-
-#### Loader preprocessing
+## Transformation
 
 - `data_augmentation_training`: this parameter is a dictionnary containing the training transformations. The transformation are
     - `ToTensor` (parameters: `labeled`)
