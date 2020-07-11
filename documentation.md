@@ -1,9 +1,7 @@
-We use ReadTheDocs with MarkDown format. Below is the procedure for building the documentation locally:
+We use ReadTheDocs with RST format. Below is the procedure for building the documentation locally:
 
 ```bash
 pip install sphinx
-# install dependency for markdown
-pip install recommonmark
 # install theme
 pip install sphinx_rtd_theme
 # build documentation
