@@ -1,5 +1,6 @@
 Convention for naming repositories:
 
+### Models
 ~~~
 Convention:
 model_task_(animal)_region_(contrast)_(architecture)
@@ -17,3 +18,5 @@ model_seg_monkey_sc_t1_unet3d
 # multi-channel, multi-class
 model_seg_sc-gm_t1-t2_unet3d
 ~~~
+
+### Data
