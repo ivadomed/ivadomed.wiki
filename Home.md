@@ -2,6 +2,7 @@
 
 * [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/docs/source/contributing.rst)
 * [Build documentation on ReadTheDocs](./documentation)
+* [Managing repositories](./repositories)
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
 * [Pre-trained models](pretrained-models)
