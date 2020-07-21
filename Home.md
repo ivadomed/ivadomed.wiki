@@ -1,6 +1,6 @@
 ## Welcome to the ivado-medical-imaging wiki!
 
-* [Contribution Guidelines](https://github.com/neuropoly/ivado-medical-imaging/blob/master/CONTRIBUTING.md)
+* [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/docs/source/contributing.rst)
 * [Build documentation on ReadTheDocs](./documentation)
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
