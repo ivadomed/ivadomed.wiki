@@ -1,6 +1,7 @@
 ## Welcome to the ivado-medical-imaging wiki!
 
 * [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/docs/source/contributing.rst)
+* [Coding best practices](https://github.com/ivadomed/ivadomed/wiki/Coding-Best-Practices)
 * [Build documentation on ReadTheDocs](./documentation)
 * [Managing repositories](./repositories)
 ## Documentation 
