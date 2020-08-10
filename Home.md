@@ -3,7 +3,7 @@
 * [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/docs/source/contributing.rst)
 * [Coding best practices](https://github.com/ivadomed/ivadomed/wiki/Coding-Best-Practices)
 * [Build documentation on ReadTheDocs](./documentation)
-* [Managing repositories](./repositories)
+* [Naming models & datasets, managing repositories](./repositories)
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
 * [Pre-trained models](pretrained-models)
