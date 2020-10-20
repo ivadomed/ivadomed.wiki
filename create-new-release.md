@@ -1,0 +1,35 @@
+### Checklist for creating a new release
+
+- Make sure to create a **milestone** for the new release and to include it in all relevant PRs.
+- Make sure that PRs labels are correct.
+- Start off from latest master branch: `git checkout master; git pull`
+- Create and switch to temp branch: `git checkout -b jca/vX.Y.Z`
+- `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
+- Update `CHANGES.md` using [changelog](https://github.com/neuropoly/changelog), by running the following commands and then copy/pasting the content of the output file `changelogXXX.md`
+  ~~~
+  changelog --repo-url ivadomed/ivadomed
+  ~~~
+- Assign the new release version in `ivadomed/version.txt`
+  - The X.Y.Z version uses the following convention: MAJOR.MINOR.PATCH.
+    - MAJOR version when there are major incompatible API changes
+    - MINOR version when there are minor API changes or new functionality in a backwards-compatible manner, or when there are alteration to Python's modules or data/binaries
+    - PATCH version when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
+
+**Steps on Github**
+
+- On [GitHub/releases](https://github.com/ivadomed/ivadomed/releases): create new release (new tag will be created automatically)
+  - Tag name: vX.Y.Z
+  - Target: `master`
+  - Name of release: "ivadomed vX.Y.Z"
+  - Description: Copy/paste the following:
+    ~~~
+    [Release notes and Changelog](https://github.com/ivadomed/ivadomed/blob/master/CHANGES.md)
+    ~~~
+
+- Advertise new release:
+  - Link to Forum post on Mattermost BrainHack
+  - TODO (forum)
+
+**Steps on PyPI**
+
+Make sure the Github action pushed the new version on [PyPI](https://pypi.org/project/ivadomed/)
