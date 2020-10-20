@@ -3,7 +3,7 @@
 - Make sure to create a **milestone** for the new release and to include it in all relevant PRs.
 - Make sure that PRs labels are correct.
 - Start off from latest master branch: `git checkout master; git pull`
-- Create and switch to temp branch: `git checkout -b jca/vX.Y.Z`
+- Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
 - Update `CHANGES.md` using [changelog](https://github.com/neuropoly/changelog), by running the following commands and then copy/pasting the content of the output file `changelogXXX.md`
   ~~~
@@ -32,4 +32,4 @@
 
 **Steps on PyPI**
 
-Make sure the Github action pushed the new version on [PyPI](https://pypi.org/project/ivadomed/)
+Make sure the Github action pushed the new release on [PyPI](https://pypi.org/project/ivadomed/)
