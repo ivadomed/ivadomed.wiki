@@ -4,6 +4,8 @@
 * [Coding best practices](https://github.com/ivadomed/ivadomed/wiki/Coding-Best-Practices)
 * [Build documentation on ReadTheDocs](./documentation)
 * [Naming models, datasets & derivatives](./repositories)
+* [Procedure for creating a new release](./create-new-release)
+
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
 * [Pypi package](Pypi-package)
