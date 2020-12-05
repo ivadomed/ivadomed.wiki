@@ -1,4 +1,3 @@
-⚠️
 > ⚠️ This wiki page is copied from https://github.com/neuropoly/spinalcordtoolbox/wiki/Programming%3A-Tests#functional-tests-pytest, and needs to be updated to fit with ivadomed project.
 
 
