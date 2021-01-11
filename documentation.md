@@ -3,8 +3,7 @@
 ## Check rendered documentation from a PR
 
 You can always check how the documentation changed in a PR renders on RTD. Go to the "check" section and click here:
-https://user-images.githubusercontent.com/2482071/104243082-0855c680-542e-11eb-9169-0c2c7d5dec9f.png
-
+![](https://user-images.githubusercontent.com/2482071/104243082-0855c680-542e-11eb-9169-0c2c7d5dec9f.png)
 
 ## Locally
 
