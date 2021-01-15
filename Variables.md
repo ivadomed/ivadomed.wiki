@@ -29,13 +29,13 @@ im_label
   ~~~
 
 ## Classes
-  ~~~
+```python
 class Param:
     def __init__(self):
         self.debug = 0
         self.remove_tmp_files = 1
         self.verbose = 1
-  ~~~
+```
 
 ## If-Statements
 On bash there are different ways to write if statements, with single square brackets or with double square brackets.
