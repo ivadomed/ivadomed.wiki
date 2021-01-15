@@ -30,7 +30,7 @@ path_output
 im_input
 im_seg
 im_label
-  ~~
+  ~~~
 
 ### Bash Variables
 In general, add suffix (not prefix) to standard variable names. For example:
