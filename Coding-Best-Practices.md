@@ -12,3 +12,53 @@
 
   Example: an API function responsible for converting an image from `format_a` to `format_b`. The function signature should be `convert_image_from_a_to_b(img: AImage) -> BImage`. The function accepts and image of type `AImage` and returns an image of type `BImage`. Since its responsibility lies in the conversion logic, it should not take `paths` or `filenames` as arguments nor create the converted image on disk. The class implementing `AImage` and `BImage` should have a function `save(path: str)` to save the image to disk
 - API code should stay generic and accept/return low-level objects. For example, API functions should take Images instead of paths to images (see point above).
+
+## Usage
+Please use Python's argparse. If you need to reformat the usage text in order to display a list of items within certain flags, use `formatter_class=argparse.RawDescriptionHelpFormatter`. When you do so, please make sure to add return carriage before reaching 100 characters. This is the establish minimum Terminal width when using SCT.
+
+## Flags
+N.B. Rule: use "-" instead of "_" for separating words. E.g.: -init-mask
+
+## Variables 
+For iteration, use `i` followed by meaningful character. Example, if you loop across z, then call your iterative variable `iz`.
+
+In general, add suffix (not prefix) to standard variable names. For example:
+  ~~~
+path_input
+path_seg
+path_output
+im_input
+im_seg
+im_label
+  ~~
+
+### Bash Variables
+In general, add suffix (not prefix) to standard variable names. For example:
+  ~~~
+path_input
+path_seg
+path_output
+im_input
+im_seg
+im_label
+  ~~~
+
+## Classes
+  ~~~
+class Param:
+    def __init__(self):
+        self.debug = 0
+        self.remove_tmp_files = 1
+        self.verbose = 1
+  ~~~
+
+## If-Statements
+On bash there are different ways to write if statements, with single square brackets or with double square brackets.
+
+The preferred way to do it is with double square brackets. See the example below.
+  ~~~
+ foo="yes"
+ if [[ $foo ]]; then
+ 
+ fi
+  ~~~
