@@ -6,9 +6,9 @@ Each CLI script follows a specific structure, and must contain the following com
 
 1. Setup, description, and attribution
 2. Imports
-3. if __name__ == "__main__" block
-4. main() function
-5. get_parser(): Argparse conventions
+3. `if __name__ == "__main__"` block
+4. `main()` function
+5. `get_parser()`: Argparse conventions
 
 # 1. Setup, description, and attribution
 
