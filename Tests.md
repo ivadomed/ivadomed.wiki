@@ -49,3 +49,98 @@ Tests are run in parallel using the `pytest` command. The default configuration 
 * Sets of `(input_data/expected_results)` can be passed to the functional test via [parameterization](https://docs.pytest.org/en/stable/parametrize.html).
 * Should make a best effort at testing the main functionalities provided by the script.
 * Should not call logic from another function/module. That would be a higher-level functional test (TBD where to put?)
+
+#### Multiprocessing
+
+One thing to note is that when testing any of the command line scripts that use `multiprocessing`, you should use `script_runner` to call the module instead of `script_to_test.main(args)`. This is because if you do the latter, the processes aren't closed between the tests in your script.
+
+For example, let's say you have a script, `mp_script.py`:
+```
+import multiprocessing as mp
+import time
+
+def sleep_for_a_bit(seconds):
+    print(f"Sleeping for {seconds} second(s)")
+    time.sleep(seconds)
+    print("Done sleeping!")
+    print(mp.current_process())
+
+def main():
+    pool = mp.Pool(processes=10)
+    pool.map(func=sleep_for_a_bit, iterable=[1 for i in range(0, 10)])
+    pool.close()    
+
+if __name__ == "__main__":
+    main()
+```
+
+Let's say you want to test this script using `script_to_test.main(args)`:
+
+```
+import mp_script
+
+def test_mp_script_a():
+    mp_script.main()
+
+
+def test_mp_script_b():
+    mp_script.main()
+```
+
+If you run this test, you will get something like:
+
+```
+Sleeping for 1 second(s)
+Sleeping for 1 second(s)
+Done sleeping!
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-1' parent=91203 started daemon>
+<SpawnProcess name='SpawnPoolWorker-2' parent=91203 started daemon>
+Sleeping for 1 second(s)
+Sleeping for 1 second(s)
+Done sleeping!
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-4' parent=91203 started daemon>
+<SpawnProcess name='SpawnPoolWorker-3' parent=91203 started daemon>
+```
+
+Note here how between the two separate tests, `test_mp_script_a` and `test_mp_script_b`, the `SpawnPoolWorker`s aren't resetting? In this example, the tests would pass fine, because the script isn't doing anything other than sleeping. However, if your script relies on the processes to be distinct, there could be a problem, as in `automate_training.py`.
+
+To correctly test, you will need to use `script_runner` from `pytest-console-scripts`:
+```
+import pytest
+
+@pytest.mark.script_launch_mode('subprocess')
+def test_mp_script_a(script_runner):
+    ret = script_runner.run('mp_script')
+    print(f"{ret.stdout}")
+    print(f"{ret.stderr}")
+    assert ret.success
+
+@pytest.mark.script_launch_mode('subprocess')
+def test_mp_script_b(script_runner):
+    ret = script_runner.run('mp_script')
+    print(f"{ret.stdout}")
+    print(f"{ret.stderr}")
+    assert ret.success
+```
+
+If you run this test, you should see something like:
+```
+Sleeping for 1 second(s)
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-1' parent=91378 started daemon>
+Sleeping for 1 second(s)
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-2' parent=91378 started daemon>
+
+Sleeping for 1 second(s)
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-1' parent=91378 started daemon>
+Sleeping for 1 second(s)
+Done sleeping!
+<SpawnProcess name='SpawnPoolWorker-2' parent=91378 started daemon>
+```
+
+As you can see, the `SpawnPoolWorker` is not being carried over between tests anymore.
+
