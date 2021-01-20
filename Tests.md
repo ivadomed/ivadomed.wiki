@@ -66,8 +66,8 @@ def sleep_for_a_bit(seconds):
     print(mp.current_process())
 
 def main():
-    pool = mp.Pool(processes=10)
-    pool.map(func=sleep_for_a_bit, iterable=[1 for i in range(0, 10)])
+    pool = mp.Pool(processes=2)
+    pool.map(func=sleep_for_a_bit, iterable=[1 for i in range(0, 2)])
     pool.close()    
 
 if __name__ == "__main__":
