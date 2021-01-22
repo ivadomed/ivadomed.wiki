@@ -15,15 +15,13 @@ Each CLI script follows a specific structure, and must contain the following com
 At the very top of the file, we use a commented section to describe the script and provide attribution.
 ~~~
 #!/usr/bin/env python
-##############################################################
-#
-# This script ... <DESCRIPTION HERE>
-#
-# Usage: <HOW TO CALL THE SCRIPT>
-#
-# Contributors: <CONTRIBUTOR NAME>
-#
-##############################################################
+"""
+This script ... <DESCRIPTION HERE>
+
+Usage: <HOW TO CALL THE SCRIPT>
+
+Contributors: <CONTRIBUTOR NAME>
+"""
 ~~~
 
 # 2. Imports
