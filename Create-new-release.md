@@ -16,7 +16,7 @@
     - PATCH version when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
 
 - Specify the new release version in the `CHANGES.md` file as well.
-- Commit and push your changes.
+- Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z***
 
 **Steps on Github**
 
