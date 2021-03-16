@@ -16,9 +16,9 @@
     - PATCH version when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
 
 - Specify the new release version in the `CHANGES.md` file as well.
-- Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z***
+- Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z**
 
-**Steps on Github**
+**Steps on GitHub**
 
 - On [GitHub/releases](https://github.com/ivadomed/ivadomed/releases): create new release (new tag will be created automatically)
   - Tag name: vX.Y.Z
