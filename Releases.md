@@ -43,4 +43,9 @@ The `X.Y.Z` version uses the following convention: `MAJOR.MINOR.PATCH`.
 
 **Steps on PyPI**
 
-Make sure the Github action pushed the new release on [PyPI](https://pypi.org/project/ivadomed/)
+Make sure the GitHub Action pushed the new release on [PyPI](https://pypi.org/project/ivadomed/)
+
+| :exclamation:  GitHub Actions won't work if you create a draft first: https://github.com/ivadomed/ivadomed/wiki/PyPI-Package |
+|----------------------------------------------------------------------|
+
+
