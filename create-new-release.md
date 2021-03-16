@@ -1,13 +1,15 @@
 ### Checklist for creating a new release
 
-- Make sure to create a **milestone** for the new release and to include it in all relevant PRs.
+- Make sure all the relevant PRs have been tagged as **new release**.
+- Under **Milestones**, change the name from **new release** to the release version.
+- Create a new milestone called **new release** for the next release.
 - Make sure that PRs labels are correct.
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
 - Update `CHANGES.md` using [changelog](https://github.com/neuropoly/changelog), by running the following commands and then copy/pasting the content of the output file `changelogXXX.md`
   ~~~
-  changelog --repo-url ivadomed/ivadomed
+  changelog ivadomed/ivadomed
   ~~~
 - Assign the new release version in `ivadomed/version.txt`
   - The X.Y.Z version uses the following convention: MAJOR.MINOR.PATCH.
