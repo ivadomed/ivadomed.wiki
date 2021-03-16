@@ -1,3 +1,14 @@
+### Version Number
+
+The `X.Y.Z` version uses the following convention: `MAJOR.MINOR.PATCH`.
+
+**MAJOR** version: when there are major incompatible API changes
+
+**MINOR** version: when there are minor API changes or new functionality in a backwards-compatible manner, or when there are alteration to Python's modules or data/binaries
+
+**PATCH** version: when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
+
+
 ### Checklist for creating a new release
 
 - Make sure all the relevant PRs have been tagged as **new release**.
@@ -10,11 +21,6 @@
   changelog ivadomed/ivadomed
   ~~~
 - Assign the new release version in `ivadomed/version.txt`
-  - The X.Y.Z version uses the following convention: MAJOR.MINOR.PATCH.
-    - MAJOR version when there are major incompatible API changes
-    - MINOR version when there are minor API changes or new functionality in a backwards-compatible manner, or when there are alteration to Python's modules or data/binaries
-    - PATCH version when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
-
 - Specify the new release version in the `CHANGES.md` file as well.
 - Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z**
 - Under **Milestones**, rename **new release** to **v.X.Y.Z** and close this release.
