@@ -1,8 +1,6 @@
 ### Checklist for creating a new release
 
 - Make sure all the relevant PRs have been tagged as **new release**.
-- Under **Milestones**, change the name from **new release** to the release version.
-- Create a new milestone called **new release** for the next release.
 - Make sure that PRs labels are correct.
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
