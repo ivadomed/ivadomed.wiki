@@ -15,6 +15,9 @@
     - MINOR version when there are minor API changes or new functionality in a backwards-compatible manner, or when there are alteration to Python's modules or data/binaries
     - PATCH version when there are backwards-compatible bug fixes or enhancements, without alteration to Python's modules or data/binaries
 
+- Specify the new release version in the `CHANGES.md` file as well.
+- Commit and push your changes.
+
 **Steps on Github**
 
 - On [GitHub/releases](https://github.com/ivadomed/ivadomed/releases): create new release (new tag will be created automatically)
