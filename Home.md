@@ -17,7 +17,7 @@
 
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
-* [Pypi package](Pypi-package)
+* [PyPI Package](Pypi-package)
 * [SpineGeneric dataset preprocessing](./SpineGeneric-dataset-preprocessing)
 * [Tensorboard](./Tensorboard)
 * [References](./References)
