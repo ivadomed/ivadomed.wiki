@@ -13,7 +13,7 @@
 * [Tests](https://github.com/ivadomed/ivadomed/wiki/tests)
 * [Build documentation on ReadTheDocs](./documentation)
 * [Naming models, datasets & derivatives](./repositories)
-* [Releasing procedure](./create-new-release)
+* [Releases](./Releases)
 
 ## Documentation 
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
