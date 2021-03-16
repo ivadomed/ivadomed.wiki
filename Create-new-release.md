@@ -17,6 +17,8 @@
 
 - Specify the new release version in the `CHANGES.md` file as well.
 - Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z**
+- Under **Milestones**, rename **new release** to **v.X.Y.Z** and close this release.
+- Open a new milestone called **new release** for the next release.
 
 **Steps on GitHub**
 
