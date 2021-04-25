@@ -36,6 +36,8 @@ The `X.Y.Z` version uses the following convention: `MAJOR.MINOR.PATCH`.
     ~~~
     [Release notes and Changelog](https://github.com/ivadomed/ivadomed/blob/master/CHANGES.md)
     ~~~
+  - Check for typos; revise if necessary
+  - Click the green "Publish" button
 
 - Advertise new release:
   - Link to Forum post on Mattermost BrainHack
@@ -45,7 +47,7 @@ The `X.Y.Z` version uses the following convention: `MAJOR.MINOR.PATCH`.
 
 Make sure the GitHub Action pushed the new release on [PyPI](https://pypi.org/project/ivadomed/)
 
-| :exclamation:  GitHub Actions won't work if you create a draft first: https://github.com/ivadomed/ivadomed/wiki/PyPI-Package |
+| :exclamation:  You can test publishing to PyPI by using a "release candidate" tag: set the tag name to vX.Y.Zrc1 and wait for it to upload. Use "vX.Y.Zrc2", "vX.Y.Zrc3", etc as needed. |
 |----------------------------------------------------------------------|
 
 
