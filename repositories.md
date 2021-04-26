@@ -87,7 +87,9 @@ This is a folder at the root of the dataset, which includes derivatives from the
                 │   ├── sub-ubc06_T1w_labels-disc-manual.nii.gz  <------- intervertebral disc labels
                 │   ├── sub-ubc06_T1w_labels-disc-manual.json
                 │   ├── sub-ubc06_T2star_gmseg-manual.nii.gz  <------- manually-corrected gray matter segmentation
-                │   └── sub-ubc06_T2star_gmseg-manual.json
+                │   ├── sub-ubc06_T2star_gmseg-manual.json
+                │   ├── sub-ubc06_T2star_lesion-manual.nii.gz  <------- lesion segmentation
+                │   └── sub-ubc06_T2star_lesion-manual.json
                 │
                 └── dwi
                     ├── sub-ubc06_dwi_moco_dwi_mean_seg-manual.nii.gz  <-- manually-corrected spinal cord segmentation
