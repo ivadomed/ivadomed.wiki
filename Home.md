@@ -1,6 +1,6 @@
 ## Welcome to the ivado-medical-imaging wiki!
 
-* [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/docs/source/contributing.rst)
+* [Contribution Guidelines](https://github.com/ivadomed/ivadomed/blob/master/CONTRIBUTING.rst)
 * [Coding best practices](https://github.com/ivadomed/ivadomed/wiki/Coding-Best-Practices)
   * [Variables](https://github.com/ivadomed/ivadomed/wiki/variables)
   * [CLI script conventions](https://github.com/ivadomed/ivadomed/wiki/cli-script-conventions)
