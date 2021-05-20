@@ -3,7 +3,7 @@
 ## API code
 - API code should live in `ivadomed/ivadomed`.
 - Application code (code using the API) should preferably live in `ivadomed/`. For example, sample scripts should be in `ivadomed/scripts/`.
-- API code should be modularized properly. For example, a small module `simple_module` could be self-contained in `ivadomed/ivadomed/simple_module.py` whereas a larger, more complex module could be split in multiple files such ass `ivadomed/ivadomed/compled_module/part_1.py` and `ivadomed/ivadomed/compled_module/part_2.py`, etc.
+- API code should be modularized properly. For example, a small module `simple_module` could be self-contained in `ivadomed/ivadomed/simple_module.py` whereas a larger, more complex module could be split in multiple files such as `ivadomed/ivadomed/compled_module/part_1.py` and `ivadomed/ivadomed/compled_module/part_2.py`, etc.
 - Application code imports API code via `from ivadomed.example_module import stuff`
 - API code should not import application code! API code can import other local modules using `from ivadomed.example_module import stuff`. Relative imports should be avoided (https://www.python.org/dev/peps/pep-0008/#imports).
 - API code should not print to the terminal. Use logging instead.
