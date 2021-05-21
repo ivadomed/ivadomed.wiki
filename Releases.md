@@ -1,6 +1,6 @@
 ### Version Number
 
-The `X.Y.Z` version uses the [semantic versioning convention](semver.org): `MAJOR.MINOR.PATCH`.
+The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org): `MAJOR.MINOR.PATCH`.
 
 **MAJOR** version: when there are major incompatible API changes
 
