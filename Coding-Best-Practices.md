@@ -6,7 +6,7 @@
 - API code should be modularized properly. For example, a small module `simple_module` could be self-contained in `ivadomed/ivadomed/simple_module.py` whereas a larger, more complex module could be split in multiple files such as `ivadomed/ivadomed/compled_module/part_1.py` and `ivadomed/ivadomed/compled_module/part_2.py`, etc.
 - Application code imports API code via `from ivadomed.example_module import stuff`
 - API code should not import application code! API code can import other local modules using `from ivadomed.example_module import stuff`. Relative imports should be avoided (https://www.python.org/dev/peps/pep-0008/#imports).
-- API code should not print to the terminal. Use logging instead.
+- API code should not print to the terminal. Use [logging](https://docs.python.org/3/library/logging.html) instead.
 - API code should avoid modifying the user's environment. For example don't use `chdir()`.
 - API code responsible for processing/computation logic should avoid creating/deleting files or perform other unrelated IO stuff.
 
