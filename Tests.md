@@ -26,7 +26,7 @@ Tests are run in parallel using the `pytest` command. The default configuration 
 
 * Ensure your tests clean up after themselves, so that no new files are left behind. Ideally, the test data directory (`testing_data/`) should be left in the same state it was in prior to the test.
     * The built-in pytest fixture [`tmp_path`](https://docs.pytest.org/en/stable/reference.html#std-fixture-tmp_path) provides an place to output files that will take care of cleanup automatically.
-* Use logging in tests (don't print).
+* Use [logging](https://docs.python.org/3/library/logging.html) in tests (don't print).
 * It is a good idea to test the `pass` case and the `fail` case as well.
 
 
