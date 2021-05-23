@@ -8,7 +8,7 @@
   * [Commenting](https://github.com/ivadomed/ivadomed/wiki/commenting)
   * [Exceptions](https://github.com/ivadomed/ivadomed/wiki/exceptions)
   * [File Names](https://github.com/ivadomed/ivadomed/wiki/file-names)
-  * [Logging](https://github.com/ivadomed/ivadomed/wiki/logging)
+  <!-- * [Logging](https://github.com/ivadomed/ivadomed/wiki/logging) -->
   * [Single v.s Double Quotes](https://github.com/ivadomed/ivadomed/wiki/single-vs-double-quotes)
 * [Tests](https://github.com/ivadomed/ivadomed/wiki/tests)
 * [Build documentation on ReadTheDocs](./documentation)
