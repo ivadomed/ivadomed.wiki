@@ -89,11 +89,3 @@ class Param:
 * No one likes magical numbers. If it is significant enough, build it its own keyword data/constant/enum class. 
 * The general rule of thumb is if you grab any passer by and they don't know why you chose particular number/string/keywords and it is not immediately apparent, it should be in a class and referenced instead. 
 * This is important especially in the future when the keywords/magical number gets updated/changed. Good luck string search replace common words like `rate`
-
-## Gotchas / Tricks that will save you hours. 
-
-* Many environment (macOS) require additional installation/dependencies that unless (and even if) you are using Conda, might reuqire MANUAL installation. Read ivadome.org installation guide TO THE LETTER. Then ask for help before opening issues.
-* PyTorch.Tensor exhibit some interesting behavior: Even though it is past by reference to functions/method post refactoring process, some operations apparently destroys the references unless returned so usually a return reference is REQUIRED. When in doubt, always return Tensor data type and do not rely on reference alone. 
-* CI environments do not have GPU. 
-* Just because unit tests past doesn't mean all edge cases are covered. 
-* Sometimes, multiple bugs can work together to make the program work and leave you wonder how anything worked before when you only discover one bug of such bug network. Write a unit test for that bug network when encountered. 
