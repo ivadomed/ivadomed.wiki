@@ -84,7 +84,7 @@ This is a folder at the root of the dataset, which includes derivatives from the
                 ├── anat
                 │   ├── sub-ubc06_T1w_seg-manual.nii.gz  <---------- manually-corrected spinal cord segmentation.
                 │   ├── sub-ubc06_T1w_seg-manual.json  <------------ information about origin of segmentation (see below). Note: this file is optional for ivadomed's loader.
-                │   ├── sub-ubc06_T1w_labels-disc-manual.nii.gz  <------- intervertebral disc labels
+                │   ├── sub-ubc06_T1w_labels-disc-manual.nii.gz  <------- intervertebral disc labels. Voxel located at the posterior tip of each disc. The value corresponds to the disc, e.g.: C2/C3: value=3, C3/C4: value=4, etc.
                 │   ├── sub-ubc06_T1w_labels-disc-manual.json
                 │   ├── sub-ubc06_T2star_gmseg-manual.nii.gz  <------- manually-corrected gray matter segmentation
                 │   ├── sub-ubc06_T2star_gmseg-manual.json
