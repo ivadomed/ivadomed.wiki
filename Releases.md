@@ -20,6 +20,7 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
   ~~~
   changelog ivadomed/ivadomed
   ~~~
+- The newly generated file is likely called `ivadomend_ivaodomend_changelog.XX.md`. Once you finished copying the content of this file to the CHANGE>md (i.e. previous step), DO NOT commit this file. discard/delete this file and ensure this is not going to be part of your PR. 
 - Assign the new release version in `ivadomed/version.txt`
 - Specify the new release version in the `CHANGES.md` file as well.
 - Commit and push your changes, then create a pull request for your branch titled **Release vX.Y.Z**
