@@ -12,6 +12,8 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 ### Checklist for creating a new release
 
 - Make sure all the relevant PRs have been tagged as **new release**.
+  - This means go to those closed PR and set their Milestone to `new release`
+  - You can do this in BULK by go to `Pull Requests` tab and sort closed PRs by NEWEST
 - Make sure that PRs labels are correct.
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
