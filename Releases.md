@@ -11,11 +11,14 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 
 ### Checklist for creating a new release
 
+**Steps on GitHub**
 - Make sure all the relevant PRs have been tagged as **new release**.
   - This means go to those closed PR and set their Milestone to `new release`
   - You can do this in BULK by go to `Pull Requests` tab and sort closed PRs by NEWEST
   - You should omit closed draft PRs
 - Make sure that PRs labels are correct.
+
+**Steps on Dev Computer**
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
@@ -28,12 +31,12 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 - The newly generated file is likely called `ivadomend_ivaodomend_changelog.XX.md`. Once you finished copying the content of this file to the CHANGE>md (i.e. previous step), DO NOT commit this file. discard/delete this file and ensure this is not going to be part of your PR. 
 - Assign the new release version in `ivadomed/version.txt`
 - Specify the new release version in the `CHANGES.md` file as well.
-- Commit and push your changes, then create a pull request to `Master` branch from your branch titled **Release vX.Y.Z**
-- Under **Milestones**, rename **new release** to **v.X.Y.Z** and close this release.
-- Open a new milestone called **new release** for the next release.
+- Commit and push your changes, then create a pull request (on GitHub) to `Master` branch from your branch titled **Release vX.Y.Z**
 
 **Steps on GitHub**
-
+- Under **Milestones**, rename **new release** to **v.X.Y.Z** and close this release.
+- Open a new milestone called **new release** for the next release.
+- WAIT for the above PR which update the changelog to be accepted and reviewed BEFORE making the GitHub release below!
 - On [GitHub/releases](https://github.com/ivadomed/ivadomed/releases): create new release (new tag will be created automatically)
   - Tag name: vX.Y.Z
   - Target: `master`
