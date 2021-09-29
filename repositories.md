@@ -5,6 +5,8 @@ Convention for naming repositories:
 Convention:
 model_task_animal_region_contrast_architecture
 
+Should be small letters only.
+
 Fields:
 - task = {seg, label, find}, default=seg
 - animal = {human, dog, cat, rat, mouse, ...}, default=human
