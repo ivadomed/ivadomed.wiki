@@ -12,8 +12,8 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 ### Checklist for creating a new release
 
 **Steps on GitHub**
-- Make sure all the relevant PRs have been tagged as **new release**.
-  - This means go to those closed PR and set their Milestone to `new release`
+- Make sure all the relevant PRs have been `milestone` tagged as **new release**.
+  - This means go to those closed PR and set their `Milestone` to `new release`
   - You can do this in BULK by go to `Pull Requests` tab and sort closed PRs by NEWEST
   - You should omit closed draft PRs
 - Make sure that PRs labels are correct.
