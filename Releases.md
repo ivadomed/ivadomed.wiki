@@ -22,6 +22,7 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
+   - WARNING: if your `venv` folder is within the repo, it will get removed too. Worse still, if you have that venv activated while typing that out, it will result in a borked `venv`. Best to execute the above command when either using `conda` or not activated `venv`
 - Update `CHANGES.md` using [changelog](https://github.com/neuropoly/changelog), by running the following commands and then copy/pasting the content of the output file `changelogXXX.md`
   ~~~
   changelog ivadomed/ivadomed
