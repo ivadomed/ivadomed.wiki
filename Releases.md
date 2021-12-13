@@ -19,6 +19,7 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 - Make sure that PRs labels are correct.
 
 **Steps on Dev Computer**
+- You may want to do a new master git clone down because the below `git clean` step may nuke ALL `.idea` and other hidden folders related to IDE settings causing project bork in PyCharm. 
 - Start off from latest master branch: `git checkout master; git pull`
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
