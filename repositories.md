@@ -3,13 +3,14 @@ Convention for naming repositories:
 ### Models
 ~~~
 Convention:
-model_task_animal_region_contrast_architecture
+model_task_animal_pathology_region_contrast_architecture
 
 Should be small letters only.
 
 Fields:
 - task = {seg, label, find}, default=seg
 - animal = {human, dog, cat, rat, mouse, ...}, default=human
+- pathology = {ms, sci}
 - region = {sc, gm, csf, brainstem, ...}, default=sc
 - contrast = {t1, t2, t2star, dwi, sem, tem, oi, ...}, default=None
 - architecture = {unet2d, unet3d, filmCharley, hemisAndreanne}, default=unet2d
