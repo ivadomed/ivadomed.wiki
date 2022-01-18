@@ -24,7 +24,7 @@ The `X.Y.Z` version uses the [semantic versioning convention](https://semver.org
 - Create and switch to temp branch, e.g. `git checkout -b jca/vX.Y.Z`
 - `git clean -xdf`: Gets rid of all the files that are not part of the git repos, incl. the ones in .gitignore (that's the "x" flag), so we get a "clean" build.
    - WARNING: if your `venv` folder is within the repo, it will get removed too. Worse still, if you have that `venv` activated while typing that out, it will result in a borked `venv`. Best to execute the above command when either using `conda` or not activated `venv`
-   - WARNING: this will also corrupt your .idea folder related to the PyCharm project settings so you MAY need to re-setup the project. 
+   - WARNING: this will also corrupt your `.idea` folder related to the PyCharm project settings so you MAY need to re-setup the project. 
 - Update `CHANGES.md` using [changelog](https://github.com/neuropoly/changelog), by running the following commands and then copy/pasting the content of the output file `changelogXXX.md`. Make sure you have installed Neuropoly Changelog as instructioned from here in [neuropoly/changelog](https://github.com/neuropoly/changelog). 
   ~~~
   changelog ivadomed/ivadomed
