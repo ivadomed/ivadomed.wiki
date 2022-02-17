@@ -9,7 +9,7 @@ Fields:
 - task = {seg, label, find}, default=seg
 - animal = {human, dog, cat, rat, mouse, ...}, default=human
 - pathology = {ms, sci}
-- region = {sc, gm, csf, brainstem, ...}, default=sc
+- region = {sc, gm, csf, brainstem, axon, myelin, ...}, default=sc
 - contrast = {t1, t2, t2star, dwi, sem, tem, oi, ...}, default=None
 - architecture = {unet2d, unet3d, filmCharley, hemisAndreanne}, default=unet2d
 
@@ -33,10 +33,10 @@ Models to be used by 3rd party software (e.g. [SCT](https://spinalcordtoolbox.co
 ### Data
 ~~~
 Convention:
-data_purpose_study_animal_region_anatomy
+data_purpose_study_animal_anatomy_contrast
 
 Fields:
-- purpose = {testing, example, tumor, ms}
+- purpose = {testing, example, tumor, ms, ...}
 - study = {}  Study associated with the dataset
 - animal = {human, dog, cat, rat, mouse, ...}, default=human
 - anatomy = {sc, brainstem, brain, foot, ...}, default=sc
@@ -45,7 +45,7 @@ Fields:
 Examples:
 - data_testing
 - data_example_spinegeneric
-- data_example_microscopy_sem
+- data_axondeepseg_sem
 ~~~
 
 ### Derivatives
@@ -112,7 +112,7 @@ task_region
 
 Fields:
 - task = {seg, label}, default=seg
-- region = {sc, gm, csf, brainstem, tumor, edema, cavity, lesion, disc}, default=sc
+- region = {sc, gm, csf, brainstem, tumor, edema, cavity, lesion, disc, axon, myelin}, default=sc
 ~~~
 
 The .json file includes the following information:
