@@ -108,7 +108,7 @@ This is a folder at the root of the dataset, which includes derivatives from the
 
 The convention for suffix is the following:
 ~~~
-task-region
+_task-region
 
 Fields:
 - task = {seg, label}, default=seg
