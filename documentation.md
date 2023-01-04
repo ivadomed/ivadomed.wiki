@@ -10,10 +10,9 @@ You can always check how the documentation changed in a PR renders on RTD. Go to
 
 We use ReadTheDocs with RST format. Below is the procedure for building the documentation locally:
 
+Go into ivadomed's folder, activate ivadomed's virtual environment and install with the "docs" libraries:
 ```bash
-pip install sphinx
-pip install sphinx_rtd_theme
-pip install sphinx-jsonschema
+pip install -e ".[docs]"
 cd docs
 make html
 ```
