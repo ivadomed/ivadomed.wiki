@@ -15,5 +15,7 @@ Go into ivadomed's folder, activate ivadomed's virtual environment and install w
 pip install -e ".[docs]"
 cd docs
 make html
+# Open page
+open build/html/index.html 
 ```
 
