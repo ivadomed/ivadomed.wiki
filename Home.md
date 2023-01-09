@@ -19,5 +19,6 @@
 * [Pipeline for training and model comparison](pipeline-training-and-model-comparison)
 * [PyPI Package](Pypi-package)
 * [SpineGeneric dataset preprocessing](./SpineGeneric-dataset-preprocessing)
+* [Integration of ivadomed's models into SCT](./Integration-with-SCT)
 * [Tensorboard](./Tensorboard)
 * [References](./References)
