@@ -50,6 +50,10 @@ Examples:
 
 ### Derivatives
 
+```{warning}
+Be aware of the updated convection available on [intranet](https://intranet.neuro.polymtl.ca/data/dataset-curation.html#derivatives-structure).
+```
+
 This is a folder at the root of the dataset, which includes derivatives from the data, including manual segmentations/labeling to use as ground truth for training. According to BIDS, these data should go under `derivatives/` folder, and follow the same folder logic as the sub-* data. Example:
 ~~~
     data-multi-subject
