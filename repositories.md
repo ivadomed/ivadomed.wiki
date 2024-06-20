@@ -31,22 +31,7 @@ Models to be used by 3rd party software (e.g. [SCT](https://spinalcordtoolbox.co
 
 
 ### Data
-~~~
-Convention:
-data_purpose_study_animal_anatomy_contrast
-
-Fields:
-- purpose = {testing, example, tumor, ms, ...}
-- study = {}  Study associated with the dataset
-- animal = {human, dog, cat, rat, mouse, ...}, default=human
-- anatomy = {sc, brainstem, brain, foot, ...}, default=sc
-- contrast = {t1, t2, t2star, dwi, sem, tem, oi, ...}, default=None
-
-Examples:
-- data_testing
-- data_example_spinegeneric
-- data_axondeepseg_sem
-~~~
+https://github.com/neuropoly/data-management/wiki/Naming-datasets
 
 ### Derivatives
 
